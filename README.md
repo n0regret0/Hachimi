@@ -2,9 +2,7 @@
 
 Decompiled and deobfuscated Fabric `1.21.1` (`Yarn 1.21.1+build.3`, Java 21) source project for **Hachimi 1.4.5** — compiles 100% from pure Java source (`1,279` files in `src/main/java/`).
 
-> **Note:** This source code was decompiled and deobfuscated, so if anything breaks or you run into any issues, please don't ask or blame me.
->
-> **Note:** This client is skidded from multiple different clients 😂😂
+
 
 ## Highlights
 - **100% Pure Java Compilation**: Every module, event, manager, mixin, and utility compiles directly from `src/main/java/` with zero precompiled bytecode JARs.
