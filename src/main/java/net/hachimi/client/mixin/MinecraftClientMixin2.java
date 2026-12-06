@@ -235,6 +235,7 @@ public abstract class MinecraftClientMixin2 implements LeftClickInterface {
 
    @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;Z)V", at = @At("RETURN"))
    private void hookDisconnectSave(Screen var1, boolean var2, CallbackInfo var3) {
+      deadList.clear();
       if (!var2) {
          Hachimi.CONFIG.execute51();
       }

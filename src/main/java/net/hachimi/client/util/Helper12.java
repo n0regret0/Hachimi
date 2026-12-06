@@ -390,7 +390,8 @@ public class Helper12 implements Interface30 {
    }
 
    public static boolean method180(Box var0) {
-      return ((WorldRendererAccessor)(Object)MINECRAFTCLIENT.worldRenderer).getFrustum().isVisible(var0);
+      net.minecraft.client.render.Frustum frustum = ((WorldRendererAccessor)(Object)MINECRAFTCLIENT.worldRenderer).getFrustum();
+      return frustum == null || frustum.isVisible(var0);
    }
 
    public static void method181(MatrixStack var0, double var1, double var3, double var5, double var7, int var9) {

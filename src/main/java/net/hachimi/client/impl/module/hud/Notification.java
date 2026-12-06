@@ -235,22 +235,12 @@ public class Notification extends Hud {
    @Override
    public float method429() {
       float var10;
-      if (this.v < 5.0F) {
-         if (MINECRAFTCLIENT.currentScreen instanceof HUDScreen) {
-            var10 = 5.0F;
-         } else {
-            Notification var8 = this;
-            float var9 = var8.v;
-            Notification var11 = this;
-            float var12 = var11.method429();
-            var10 = var9 + var12;
-         }
+      if (this.v < 5.0F && MINECRAFTCLIENT.currentScreen instanceof HUDScreen) {
+         var10 = 5.0F;
       } else {
-         Notification var13 = this;
-         float var14 = var13.v;
-         Notification var15 = this;
-         float var16 = var15.method429();
-         var10 = var14 + var16;
+         float var9 = this.v;
+         float var12 = super.method429();
+         var10 = var9 + var12;
       }
 
       return var10;

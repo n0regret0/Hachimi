@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.client.render.BufferBuilder;
 import net.minecraft.client.render.BufferRenderer;
+import net.minecraft.client.render.BuiltBuffer;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.render.Tessellator;
 import net.minecraft.client.render.VertexFormats;
@@ -70,7 +71,7 @@ public class CloseHelper implements Closeable, Interface30 {
    }
 
    private void method439(Font var1, float var2) {
-      int var12 = (int)MINECRAFTCLIENT.getWindow().getScaleFactor();
+      int var12 = Math.max(1, (int)MINECRAFTCLIENT.getWindow().getScaleFactor());
       this.intVal1 = var12;
       int var14 = this.intVal1;
       this.intVal = var14;
@@ -144,7 +145,7 @@ public class CloseHelper implements Closeable, Interface30 {
       float var40 = var7.getBlue() / 255.0F;
       float var42 = var21;
       float var41 = var40 * var42;
-      float var45 = var7.getAlpha();
+      float var45 = var7.getAlpha() / 255.0F;
       float var20 = var21;
       this.method445(var1, var2, var24, var25, var29, var35, var41, var45, var20);
    }
@@ -160,7 +161,7 @@ public class CloseHelper implements Closeable, Interface30 {
       float n6,
       float n7
    ) {
-      if ((int) MINECRAFTCLIENT.getWindow().getScaleFactor() != this.intVal1) {
+      if (Math.max(1, (int) MINECRAFTCLIENT.getWindow().getScaleFactor()) != this.intVal1) {
          this.close();
          this.method439(this.font, this.floatVal);
       }
@@ -243,7 +244,11 @@ public class CloseHelper implements Closeable, Interface30 {
                buf.vertex(matrix4f, fx + w, fy + 0.0F, 0.0F).color(fr, fg, fb, n6).texture(u1, v0);
                buf.vertex(matrix4f, fx + 0.0F, fy + 0.0F, 0.0F).color(fr, fg, fb, n6).texture(u0, v0);
             }
-            BufferRenderer.drawWithGlobalProgram(buf.end());
+            BuiltBuffer built = buf.endNullable();
+            if (built != null) {
+               BufferRenderer.drawWithGlobalProgram(built);
+            }
+            RenderSystem.enableCull();
             RenderSystem.disableBlend();
          }
          this.map.clear();
@@ -399,7 +404,8 @@ public class CloseHelper implements Closeable, Interface30 {
          char var11 = var27[var57];
          if (var11 == '\n') {
             if (var6 == 0.0F) {
-               float var38 = this.char2ObjectArrayMap.computeIfAbsent((char)32, var1x -> this.method72(var1x)).intVal3();
+               Data4 spaceGlyph = this.char2ObjectArrayMap.computeIfAbsent((char)32, var1x -> this.method72(var1x));
+               float var38 = spaceGlyph != null ? spaceGlyph.intVal3() : 0.0F;
                float var63 = this.intVal;
                var6 = var38 / var63;
             }
@@ -443,13 +449,12 @@ public class CloseHelper implements Closeable, Interface30 {
 
       int var41 = (int)Math.floor(var1 / 256.0);
       int var53 = 256 * var41;
-      char var44 = (char)var53;
-      char var47 = (char)(var53 + 256);
+      int var47 = var53 + 256;
       Font var49 = this.font;
       Identifier var50 = this.getIdentifier75();
       boolean var51 = net.hachimi.client.impl.module.Font.getFontModule796().isFlag87();
       boolean var52 = net.hachimi.client.impl.module.Font.getFontModule796().isFlag415();
-      Helper3 var27 = new Helper3(var44, var47, var49, var50, 5, var51, var52);
+      Helper3 var27 = new Helper3(var53, var47, var49, var50, 5, var51, var52);
       Helper3 var54 = var27;
       ObjectList var29 = this.objectList;
       Helper3 var42 = var54;

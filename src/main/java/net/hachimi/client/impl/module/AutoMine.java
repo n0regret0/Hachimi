@@ -498,7 +498,9 @@ public class AutoMine extends BlockPlacer {
       this.t = (BlockPos)var16;
       this.r.clear();
       this.s.clear();
-      this.p.clear();
+      synchronized (this.p) {
+         this.p.clear();
+      }
       this.q = 0L;
       SpeedMine var3 = SpeedMine.getSpeedMineModule1560();
       if (var3 != null) {
@@ -529,7 +531,9 @@ public class AutoMine extends BlockPlacer {
       this.t = (BlockPos)var19;
       this.r.clear();
       this.s.clear();
-      this.p.clear();
+      synchronized (this.p) {
+         this.p.clear();
+      }
    }
 
    @EventListener
@@ -541,23 +545,12 @@ public class AutoMine extends BlockPlacer {
             if (var18 != var36) {
                int var42 = var6.getProgress();
                long var8 = var6.getPos().asLong();
-               if (var42 >= 0) {
-                  if (var42 <= 9) {
-                     Long2LongOpenHashMap var32 = this.p;
-                     long var40 = var8;
-                     long var4 = System.currentTimeMillis();
-                     long var33 = var32.put(var40, var4);
+               synchronized (this.p) {
+                  if (var42 >= 0 && var42 <= 9) {
+                     this.p.put(var8, System.currentTimeMillis());
                   } else {
-                     AutoMine var27 = this;
-                     Long2LongOpenHashMap var28 = var27.p;
-                     long var38 = var8;
-                     long var29 = var28.remove(var38);
+                     this.p.remove(var8);
                   }
-               } else {
-                  AutoMine var43 = this;
-                  Long2LongOpenHashMap var44 = var43.p;
-                  long var46 = var8;
-                  long var45 = var44.remove(var46);
                }
             }
          }
@@ -565,23 +558,15 @@ public class AutoMine extends BlockPlacer {
    }
 
    private boolean method438(BlockPos var1) {
-      Long2LongOpenHashMap var8 = this.p;
-      long var20 = var1.asLong();
-      long var6 = var8.get(var20);
-      boolean var19;
-      if (var6 != 0L) {
-         long var14 = System.currentTimeMillis();
-         long var22 = var6;
-         if (var14 - var22 < 1000L) {
-            var19 = true;
-         } else {
-            var19 = false;
-         }
-      } else {
-         var19 = false;
+      long var6;
+      synchronized (this.p) {
+         var6 = this.p.get(var1.asLong());
       }
-
-      return var19;
+      if (var6 != 0L) {
+         return System.currentTimeMillis() - var6 < 1000L;
+      } else {
+         return false;
+      }
    }
 
    @EventListener

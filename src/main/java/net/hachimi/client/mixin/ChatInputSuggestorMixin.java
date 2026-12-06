@@ -47,8 +47,9 @@ public abstract class ChatInputSuggestorMixin {
    private void hookRefresh(CallbackInfo var1, String var2, StringReader var3) {
       ChatInputSuggestorRefreshEvent var4 = new ChatInputSuggestorRefreshEvent();
       EventBus.INSTANCE.dispatch(var4);
-      if (var3.getString().startsWith(var4.getString81(), var3.getCursor())) {
-         var3.setCursor(var3.getCursor() + 1);
+      String prefix = var4.getString81();
+      if (prefix != null && !prefix.isEmpty() && var3.getString().startsWith(prefix, var3.getCursor())) {
+         var3.setCursor(var3.getCursor() + prefix.length());
          if (this.parse == null) {
             this.parse = var4.getCommandDispatcher404().parse(var3, var4.getCommandSource401());
          }
@@ -57,7 +58,7 @@ public abstract class ChatInputSuggestorMixin {
          if (var5 >= 1 && (this.window == null || !this.completingSuggestions)) {
             this.pendingSuggestions = var4.getCommandDispatcher404().getCompletionSuggestions(this.parse, var5);
             this.pendingSuggestions.thenRun(() -> {
-               if (this.pendingSuggestions.isDone()) {
+               if (this.pendingSuggestions != null && this.pendingSuggestions.isDone()) {
                   this.showCommandSuggestions();
                }
             });

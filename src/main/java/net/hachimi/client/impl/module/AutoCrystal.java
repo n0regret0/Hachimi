@@ -260,7 +260,7 @@ public class AutoCrystal extends BlockPlacer {
       this.map5 = var130;
       ErrorInHashHelper2 var131 = new ErrorInHashHelper2();
       this.errorInHashHelper2 = var131;
-      HashMap var132 = new HashMap();
+      ConcurrentHashMap var132 = new ConcurrentHashMap();
       this.z = var132;
       ExecutorService var133 = Executors.newSingleThreadExecutor();
       this.y = var133;

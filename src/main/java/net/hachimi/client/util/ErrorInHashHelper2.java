@@ -12,34 +12,23 @@ public class ErrorInHashHelper2 {
    }
 
    public void execute1903() {
-      LinkedList var6 = this.linkedList;
-      Long var10 = System.currentTimeMillis() + 1000L;
-      boolean var7 = var6.add(var10);
+      synchronized (this.linkedList) {
+         this.linkedList.add(System.currentTimeMillis() + 1000L);
+      }
    }
 
    public int method1904() {
       long var5 = System.currentTimeMillis();
-
-      while (true) {
-         try {
-            if (this.linkedList.isEmpty() || this.linkedList.peek() == null) {
+      synchronized (this.linkedList) {
+         while (!this.linkedList.isEmpty()) {
+            Long head = this.linkedList.peek();
+            if (head == null || head >= var5) {
                break;
             }
-
-            long var18 = this.linkedList.peek();
-            long var3 = var5;
-            if (var18 >= var3) {
-               break;
-            }
-
-            Object var23 = this.linkedList.remove();
-         } catch (Exception var24) {
-            this.linkedList.clear();
-            var24.printStackTrace();
-            break;
+            this.linkedList.poll();
          }
-      }
 
-      return this.linkedList.size();
+         return this.linkedList.size();
+      }
    }
 }

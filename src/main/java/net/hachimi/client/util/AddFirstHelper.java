@@ -21,7 +21,9 @@ public class AddFirstHelper<E> extends ConcurrentLinkedDeque<E> {
             return var4;
          }
 
-         Object var10 = super.remove();
+         if (super.poll() == null) {
+            return var4;
+         }
       }
 
       return var4;
@@ -38,7 +40,9 @@ public class AddFirstHelper<E> extends ConcurrentLinkedDeque<E> {
             return;
          }
 
-         Object var7 = super.removeLast();
+         if (super.pollLast() == null) {
+            return;
+         }
       }
    }
 

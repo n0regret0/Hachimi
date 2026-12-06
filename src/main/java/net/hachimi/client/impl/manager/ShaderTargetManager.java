@@ -162,6 +162,15 @@ public class ShaderTargetManager implements Interface30 {
    }
 
    public void execute53() {
+      if (MINECRAFTCLIENT.getFramebuffer() == null) {
+         return;
+      }
+      if (this.helper24 != null) {
+         this.helper24.delete();
+      }
+      if (this.helper241 != null) {
+         this.helper241.delete();
+      }
       int var41 = MINECRAFTCLIENT.getFramebuffer().textureWidth;
       int var49 = MINECRAFTCLIENT.getFramebuffer().textureHeight;
       Helper24 var2 = new Helper24(var41, var49);
@@ -198,6 +207,9 @@ public class ShaderTargetManager implements Interface30 {
    }
 
    private void method319(Helper24 var1, int var2, int var3) {
+      if (var1 == null || var2 <= 0 || var3 <= 0) {
+         return;
+      }
       if (var1.textureWidth == var2) {
          if (var1.textureHeight != var3) {
             Helper24 var11 = var1;
@@ -646,7 +658,13 @@ public class ShaderTargetManager implements Interface30 {
    }
 
    public void method334(Interface6 var1, Runnable var2, Runnable var3) {
+      if (var1 == null || this.isFlag84()) {
+         return;
+      }
       Framebuffer var8 = MINECRAFTCLIENT.getFramebuffer();
+      if (var8 == null || var8.textureWidth <= 0 || var8.textureHeight <= 0) {
+         return;
+      }
       RenderSystem.assertOnRenderThreadOrInit();
       int var14 = this.helper24.textureWidth;
       int var41 = var8.textureWidth;
@@ -688,6 +706,9 @@ public class ShaderTargetManager implements Interface30 {
          Helper24 var65 = this.helper24;
          var32.overwriteBuffer("bufIn", var65);
          Framebuffer var10 = var9.getSecondaryTarget("bufOut");
+         if (var10 == null) {
+            return;
+         }
          var2.run();
          this.helper24.clear(false);
          var8.beginWrite(false);

@@ -1,9 +1,9 @@
 package net.hachimi.client.impl.manager;
 
 import java.time.Duration;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 import net.hachimi.client.api.Interface30;
 import net.hachimi.client.api.SendQuietPacketInterface;
@@ -124,7 +124,7 @@ public class SingleplayerManager implements Interface30 {
    }
 
    public int method76() {
-      if (MINECRAFTCLIENT.getNetworkHandler() != null) {
+      if (MINECRAFTCLIENT.getNetworkHandler() != null && MINECRAFTCLIENT.player != null) {
          ClientPlayNetworkHandler var6 = MINECRAFTCLIENT.getNetworkHandler();
          UUID var14 = MINECRAFTCLIENT.player.getGameProfile().getId();
          PlayerListEntry var3 = var6.getPlayerListEntry(var14);
@@ -175,7 +175,6 @@ public class SingleplayerManager implements Interface30 {
    }
 
    static {
-      HashSet var7 = new HashSet();
-      SET = var7;
+      SET = ConcurrentHashMap.newKeySet();
    }
 }

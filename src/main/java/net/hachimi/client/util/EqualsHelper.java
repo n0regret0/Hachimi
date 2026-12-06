@@ -194,14 +194,19 @@ public class EqualsHelper implements Position {
 
    @Override
    public boolean equals(Object var1) {
+      if (this == var1) {
+         return true;
+      }
       if (var1 instanceof EqualsHelper var4) {
-         List var13 = var4.getList594();
-         HashSet var8 = new HashSet(var13);
-         List var12 = this.list;
-         return var8.containsAll(var12);
+         return new HashSet<>(var4.getList594()).equals(new HashSet<>(this.list));
       } else {
          return false;
       }
+   }
+
+   @Override
+   public int hashCode() {
+      return new HashSet<>(this.list).hashCode();
    }
 
    @Override

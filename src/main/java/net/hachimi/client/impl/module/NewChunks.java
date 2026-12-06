@@ -120,6 +120,9 @@ public class NewChunks extends Toggle {
 
    @EventListener
    public void onMinecraftClient2TickPreEvent(MinecraftClient2TickPreEvent var1) {
+      if (MINECRAFTCLIENT.world == null) {
+         return;
+      }
       StageEvent.EventStage var16 = var1.getStage();
       StageEvent.EventStage var3 = StageEvent.EventStage.PRE;
       if (var16 == var3) {
@@ -129,7 +132,11 @@ public class NewChunks extends Toggle {
             BlockPos var11;
             while (true) {
                if (!var8.hasNext()) {
-                  BlockPos var113 = MINECRAFTCLIENT.getCameraEntity().getBlockPos();
+                  net.minecraft.entity.Entity cameraEntity = MINECRAFTCLIENT.getCameraEntity();
+                  if (cameraEntity == null) {
+                     return;
+                  }
+                  BlockPos var113 = cameraEntity.getBlockPos();
                   double var114 = MINECRAFTCLIENT.options.getViewDistance().getValue() * 16;
                   List<BlockPos> var77 = this.list;
                   BlockPos var94 = var113;

@@ -28,7 +28,7 @@ import net.minecraft.util.math.Direction;
 public class HoleTrackerManager implements Interface30 {
    private final ExecutorService executorService;
    private volatile List<Helper142> list;
-   private boolean flag;
+   private volatile boolean flag;
    private Future<?> future;
 
    public HoleTrackerManager() {
@@ -105,14 +105,17 @@ public class HoleTrackerManager implements Interface30 {
    }
 
    public static Helper142 method602(BlockPos var0, Direction var1) {
+      ClientWorld world = MINECRAFTCLIENT.world;
+      if (world == null) {
+         return null;
+      }
       if (!method603(var0) && method603(var0.down())) {
          if (method603(var0.up())) {
             return null;
          }
 
-         ClientWorld var26 = MINECRAFTCLIENT.world;
          BlockPos var89 = var0.down();
-         Block var28 = var26.getBlockState(var89).getBlock();
+         Block var28 = world.getBlockState(var89).getBlock();
          Block var90 = Blocks.END_PORTAL;
          if (var28 == var90) {
             return null;
@@ -157,9 +160,7 @@ public class HoleTrackerManager implements Interface30 {
                if (var43 != var96) {
                   Direction var97 = var14;
                   BlockPos var15 = var0.offset(var97);
-                  ClientWorld var47 = MINECRAFTCLIENT.world;
-                  BlockPos var98 = var15;
-                  Block var16 = var47.getBlockState(var98).getBlock();
+                  Block var16 = world.getBlockState(var15).getBlock();
                   if (method603(var15)) {
                      Block var52 = var16;
                      Block var99 = Blocks.RESPAWN_ANCHOR;
@@ -231,7 +232,11 @@ public class HoleTrackerManager implements Interface30 {
    }
 
    public static boolean method603(BlockPos var0) {
-      BlockState var3 = MINECRAFTCLIENT.world.getBlockState(var0);
+      ClientWorld world = MINECRAFTCLIENT.world;
+      if (world == null) {
+         return false;
+      }
+      BlockState var3 = world.getBlockState(var0);
       Block var4 = var3.getBlock();
       if (!var3.isAir()) {
          Block var11 = var4;

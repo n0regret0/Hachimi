@@ -1162,8 +1162,8 @@ public class HUDLegacy extends Hud {
                }
 
                if (this.c.getValue()) {
-                  byte var1489 = 0;
-                  byte var1503 = 0;
+                  int var1489 = 0;
+                  int var1503 = 0;
 
                   for (BlockEntity var1530 : Helper134.getList522()) {
                      if (var1530 instanceof ChestBlockEntity) {
@@ -1185,7 +1185,7 @@ public class HUDLegacy extends Hud {
                   }
 
                   Object[] var795 = new Object[1];
-                  byte var1259 = var1489;
+                  int var1259 = var1489;
                   int var1365 = var1503 / 2;
                   Integer var1261 = var1259 + var1365;
                   var795[0] = var1261;

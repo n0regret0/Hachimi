@@ -20,4 +20,9 @@ public record Data8(Block block, int intVal) {
 
       return var10;
    }
+
+   @Override
+   public int hashCode() {
+      return java.util.Objects.hashCode(this.block);
+   }
 }

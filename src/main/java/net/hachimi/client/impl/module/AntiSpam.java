@@ -1,8 +1,8 @@
 package net.hachimi.client.impl.module;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import net.hachimi.client.api.config.Config;
 import net.hachimi.client.api.config.setting.BooleanConfig;
@@ -14,6 +14,7 @@ import net.minecraft.network.message.MessageBody.Serialized;
 import net.minecraft.network.packet.s2c.play.ChatMessageS2CPacket;
 
 public class AntiSpam extends Toggle {
+   private static final Pattern UNICODE_PATTERN = Pattern.compile("[^\\x00-\\x7F\\u0400-\\u04FF]+", 2);
    Config<Boolean> config1;
    private final Map<UUID, String> map;
 
@@ -23,7 +24,7 @@ public class AntiSpam extends Toggle {
       BooleanConfig var17 = new BooleanConfig("Unicode", "Prevents unicode characters from being rendered in chat", var26);
       Config var13 = this.register(var17);
       this.config1 = var13;
-      HashMap var14 = new HashMap();
+      ConcurrentHashMap var14 = new ConcurrentHashMap();
       this.map = var14;
    }
 
@@ -37,9 +38,7 @@ public class AntiSpam extends Toggle {
                String var62;
                if (this.config1.getValue()) {
                   String var59 = var5.body().content();
-                  Pattern var27 = Pattern.compile("[^\\x00-\\x7F\\u0400-\\u04FF]+", 2);
-                  String var52 = var59;
-                  if (var27.matcher(var52).find()) {
+                  if (UNICODE_PATTERN.matcher(var59).find()) {
                      var1.cancel();
                      return;
                   }

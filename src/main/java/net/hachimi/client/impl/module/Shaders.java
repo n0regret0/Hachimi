@@ -1062,8 +1062,8 @@ public class Shaders extends Toggle {
    }
 
    private void execute59() {
+      ByteBuffer byteBuffer = null;
       try {
-         ByteBuffer byteBuffer = null;
          for (String ext : new String[]{"png", "jpg"}) {
             Path path = Hachimi.CONFIG.getPath66();
             File file = path.resolve("shader." + ext).toFile();
@@ -1074,9 +1074,13 @@ public class Shaders extends Toggle {
                break;
             }
             Optional<Resource> optional = MINECRAFTCLIENT.getResourceManager().getResource(Identifier.of("hachimiclient", "shaders/shader." + ext));
-            if (optional.isPresent() && optional.get().getInputStream() != null) {
-               byteBuffer = TextureUtil.readResource(optional.get().getInputStream());
-               break;
+            if (optional.isPresent()) {
+               try (java.io.InputStream is = optional.get().getInputStream()) {
+                  if (is != null) {
+                     byteBuffer = TextureUtil.readResource(is);
+                     break;
+                  }
+               }
             }
          }
          if (byteBuffer == null) {
@@ -1088,32 +1092,47 @@ public class Shaders extends Toggle {
             IntBuffer height = memoryStack.mallocInt(1);
             IntBuffer channels = memoryStack.mallocInt(1);
             STBImage.stbi_set_flip_vertically_on_load(true);
-            ByteBuffer image = STBImage.stbi_load_from_memory(byteBuffer, width, height, channels, 3);
+            ByteBuffer image = null;
+            try {
+               image = STBImage.stbi_load_from_memory(byteBuffer, width, height, channels, 3);
+            } finally {
+               STBImage.stbi_set_flip_vertically_on_load(false);
+            }
             if (image == null) {
                return;
             }
-            this.intVal = GlStateManager._genTexture();
-            GlStateManager._activeTexture(33984);
-            GlStateManager._bindTexture(this.intVal);
-            GlStateManager._pixelStore(3312, 0);
-            GlStateManager._pixelStore(3313, 0);
-            GlStateManager._pixelStore(3314, 0);
-            GlStateManager._pixelStore(32878, 0);
-            GlStateManager._pixelStore(3315, 0);
-            GlStateManager._pixelStore(3316, 0);
-            GlStateManager._pixelStore(32877, 0);
-            GlStateManager._pixelStore(3317, 4);
-            GlStateManager._texParameter(3553, 10242, 10497);
-            GlStateManager._texParameter(3553, 10243, 10497);
-            GlStateManager._texParameter(3553, 10241, 9728);
-            GlStateManager._texParameter(3553, 10240, 9728);
-            image.rewind();
-            GL32C.glTexImage2D(3553, 0, 6407, width.get(0), height.get(0), 0, 6407, 5121, image);
-            STBImage.stbi_image_free(image);
-            STBImage.stbi_set_flip_vertically_on_load(false);
+            try {
+               if (this.intVal != 0) {
+                  GlStateManager._deleteTexture(this.intVal);
+               }
+               this.intVal = GlStateManager._genTexture();
+               GlStateManager._activeTexture(33984);
+               GlStateManager._bindTexture(this.intVal);
+               GlStateManager._pixelStore(3312, 0);
+               GlStateManager._pixelStore(3313, 0);
+               GlStateManager._pixelStore(3314, 0);
+               GlStateManager._pixelStore(32878, 0);
+               GlStateManager._pixelStore(3315, 0);
+               GlStateManager._pixelStore(3316, 0);
+               GlStateManager._pixelStore(32877, 0);
+               GlStateManager._pixelStore(3317, 1);
+               GlStateManager._texParameter(3553, 10242, 10497);
+               GlStateManager._texParameter(3553, 10243, 10497);
+               GlStateManager._texParameter(3553, 10241, 9728);
+               GlStateManager._texParameter(3553, 10240, 9728);
+               image.rewind();
+               GL32C.glTexImage2D(3553, 0, 6407, width.get(0), height.get(0), 0, 6407, 5121, image);
+               GlStateManager._pixelStore(3317, 4);
+            } finally {
+               STBImage.stbi_image_free(image);
+            }
          }
       } catch (IOException ex) {
          ex.printStackTrace();
+      } finally {
+         if (byteBuffer != null) {
+            org.lwjgl.system.MemoryUtil.memFree(byteBuffer);
+         }
       }
    }
 

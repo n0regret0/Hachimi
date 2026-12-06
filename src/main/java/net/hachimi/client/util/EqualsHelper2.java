@@ -30,13 +30,19 @@ public class EqualsHelper2 implements Interface30 {
 
    @Override
    public boolean equals(Object var1) {
-      if (var1 instanceof EqualsHelper2) {
-         BlockPos var9 = ((EqualsHelper2)var1).getBlockPos406();
-         BlockPos var12 = this.blockPos;
-         return var9.equals(var12);
+      if (this == var1) {
+         return true;
+      }
+      if (var1 instanceof EqualsHelper2 var2) {
+         return java.util.Objects.equals(var2.getBlockPos406(), this.blockPos);
       } else {
          return false;
       }
+   }
+
+   @Override
+   public int hashCode() {
+      return java.util.Objects.hashCode(this.blockPos);
    }
 
    public void execute51() {

@@ -48,12 +48,15 @@ public class Helper11 {
       this.matrix4d = var17;
       Matrix3f var20 = var1.peek().getNormalMatrix();
       this.matrix3f = var20;
-      Vec3d var6 = MinecraftClient.getInstance().getBlockEntityRenderDispatcher().camera.getPos();
-      Matrix4d var13 = this.matrix4d;
-      double var24 = -var6.x;
-      double var28 = -var6.y;
-      double var32 = -var6.z;
-      Matrix4d var14 = var13.translate(var24, var28, var32);
+      var camera = MinecraftClient.getInstance().getBlockEntityRenderDispatcher().camera;
+      if (camera != null) {
+         Vec3d var6 = camera.getPos();
+         Matrix4d var13 = this.matrix4d;
+         double var24 = -var6.x;
+         double var28 = -var6.y;
+         double var32 = -var6.z;
+         Matrix4d var14 = var13.translate(var24, var28, var32);
+      }
    }
 
    public void execute148() {
@@ -121,6 +124,9 @@ public class Helper11 {
       float var112 = var25;
       float var82 = var81 * var112;
       float var26 = MathHelper.sqrt(var48 + var82);
+      if (var26 < 1.0E-6F) {
+         return this;
+      }
       float var51 = var23;
       float var83 = var26;
       float var168 = var51 / var83;
@@ -198,10 +204,9 @@ public class Helper11 {
          }
 
          BuiltBuffer var3 = this.bufferBuilder.endNullable();
+         this.bufferBuilder = null;
          if (var3 != null) {
             BufferRenderer.drawWithGlobalProgram(var3);
-            Object var22 = null;
-            this.bufferBuilder = (BufferBuilder)var22;
          }
       }
    }

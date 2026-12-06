@@ -165,6 +165,7 @@ public class CrystalModel extends Toggle {
          RenderSystem.setShaderColor(var60, var115, var140, var161);
          Matrix4f var118 = var11.peek().getPositionMatrix();
          this.setValue1644(var118);
+         RenderSystem.enableDepthTest();
          RenderSystem.disableBlend();
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          var11.pop();

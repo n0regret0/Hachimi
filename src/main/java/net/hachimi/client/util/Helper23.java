@@ -29,7 +29,9 @@ public class Helper23 implements Interface8 {
    public void onMinecraftClient2OnResolutionChangedEvent(MinecraftClient2OnResolutionChangedEvent var1) {
       int var6 = var1.getWindow352().getFramebufferWidth();
       int var8 = var1.getWindow352().getFramebufferHeight();
-      this.method289(var6, var8);
+      if (var6 > 0 && var8 > 0) {
+         this.method289(var6, var8);
+      }
    }
 
    @Override

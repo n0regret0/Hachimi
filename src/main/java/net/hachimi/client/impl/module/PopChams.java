@@ -21,7 +21,6 @@ import net.hachimi.eventbus.annotation.EventListener;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
 import net.minecraft.util.math.MathHelper;
@@ -130,20 +129,10 @@ public class PopChams extends Toggle {
       popChamsModule = this;
    }
 
-   // $VF: Could not create synchronized statement, marking monitor enters and exits
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @Override
    public void onDisable() {
-      List var4 = this.list;
-      List var2 = var4;
-      synchronized (var4){} // $VF: monitorenter 
-
-      try {
+      synchronized (this.list) {
          this.list.clear();
-         // $VF: monitorexit
-      } catch (Throwable var5) {
-         // $VF: monitorexit
-         throw var5;
       }
    }
 
@@ -160,7 +149,7 @@ public class PopChams extends Toggle {
          return;
       }
       Entity entity = entityStatusS2CPacket.getEntity(MINECRAFTCLIENT.world);
-      if (!(entity instanceof PlayerEntity playerEntity)) {
+      if (!(entity instanceof AbstractClientPlayerEntity playerEntity)) {
          return;
       }
       if (this.config6.getValue() && entity == MINECRAFTCLIENT.player) {
@@ -170,41 +159,26 @@ public class PopChams extends Toggle {
          if (this.config1.getValue()) {
             this.list.removeIf(helper79 -> helper79.uUID.equals(entity.getUuid()));
          }
-         this.list.add(new Helper79((AbstractClientPlayerEntity) playerEntity));
+         this.list.add(new Helper79(playerEntity));
       }
    }
 
-   // $VF: Could not create synchronized statement, marking monitor enters and exits
-   // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
    @EventListener(priority = -2)
    public void onGameRendererRenderWorldEvent2(GameRendererRenderWorldEvent2 var1) {
       if (MINECRAFTCLIENT.world != null) {
          long var7 = System.currentTimeMillis();
          int var9 = this.config15.getValue();
-         List<Helper79> var21 = this.list;
-         List<Helper79> var10 = var21;
-         synchronized (var21){} // $VF: monitorenter 
-
-         try {
-            List<Helper79> var23 = this.list;
-            int var3 = var9;
-            long var4 = var7;
-            boolean var24 = var23.removeIf(var5 -> {
-               float var122;
-               if (var3 > 0) {
-                  long var221 = var5.longVal;
-                  float var177 = (float)(var4 - var221);
-                  float var209 = var3;
-                  float var178 = var177 / var209;
-                  var122 = Math.min(1.0F, var178);
+         synchronized (this.list) {
+            this.list.removeIf(var5 -> {
+               float var18;
+               if (var9 > 0) {
+                  var18 = Math.min(1.0F, (float)(var7 - var5.longVal) / (float)var9);
                } else {
-                  var122 = 1.0F;
+                  var18 = 1.0F;
                }
 
-               float var18 = var122;
                LINEARSINEINEnum var32 = this.config14.getValue();
-               double var123 = var18;
-               float var19 = (float)var32.ease(var123);
+               float var19 = (float)var32.ease(var18);
                if (var19 >= 1.0F) {
                   return true;
                }
@@ -213,16 +187,10 @@ public class PopChams extends Toggle {
                Color var255;
                if (this.config2.getValue()) {
                   Color var46 = this.config8.getValue();
-                  float var131 = this.config8.getValue().getAlpha();
-                  float var9x = var19;
-                  float var179 = 1.0F - var9x;
-                  int var133 = (int)(var131 * var179);
+                  int var133 = (int)(var46.getAlpha() * (1.0F - var19));
                   var254 = method1568(var46, var133);
                   Color var51 = this.config9.getValue();
-                  float var139 = this.config9.getValue().getAlpha();
-                  float var210 = var19;
-                  float var181 = 1.0F - var210;
-                  int var141 = (int)(var139 * var181);
+                  int var141 = (int)(var51.getAlpha() * (1.0F - var19));
                   var255 = method1568(var51, var141);
                } else {
                   var254 = this.config8.getValue();
@@ -230,79 +198,41 @@ public class PopChams extends Toggle {
                }
 
                float var57 = this.config10.getValue();
-               float var146 = this.config11.getValue();
-               float var186 = this.config10.getValue();
-               float var147 = var146 - var186;
-               float var187 = var19;
-               float var148 = var147 * var187;
-               float var20 = var57 + var148;
-               float var63 = this.config12.getValue();
-               float var149 = var19;
-               float var21x = var63 * var149;
-               float var66 = var5.floatVal;
-               float var154 = this.config13.getValue();
-               float var188 = var19;
-               float var155 = var154 * var188;
-               float var22 = var66 + var155;
-               Helper17 var69 = var5.helper17;
-               boolean var160 = this.config17.getValue();
-               var69.sneaking = var160;
+               float var20 = var57 + (this.config11.getValue() - var57) * var19;
+               float var21x = this.config12.getValue() * var19;
+               float var22 = var5.floatVal + this.config13.getValue() * var19;
+               var5.helper17.sneaking = this.config17.getValue();
                if (this.config16.getValue()) {
                   var5.helper17.handSwingProgress = 0.0F;
                }
 
-               var1.getMatrixStack135().push();
-               double var81 = var1.method137();
-               double var191 = var5.abstractClientPlayerEnti.lastRenderX;
-               double var224 = var5.abstractClientPlayerEnti.getX();
-               double var23x = MathHelper.lerp(var81, var191, var224);
-               double var87 = var1.method137();
-               double var195 = var5.abstractClientPlayerEnti.lastRenderY;
-               double var228 = var5.abstractClientPlayerEnti.getY();
-               double var89 = MathHelper.lerp(var87, var195, var228);
-               double var198 = var21x;
-               double var25x = var89 + var198;
-               double var95 = var1.method137();
-               double var202 = var5.abstractClientPlayerEnti.lastRenderZ;
-               double var232 = var5.abstractClientPlayerEnti.getZ();
-               double var27 = MathHelper.lerp(var95, var202, var232);
-               MatrixStack var100 = var1.getMatrixStack135();
-               double var162 = var23x;
-               double var211 = var25x;
-               double var11 = var27;
-               var100.translate(var162, var211, var11);
-               MatrixStack var102 = var1.getMatrixStack135();
-               float var164 = var20;
-               float var204 = var20;
-               float var213 = var20;
-               var102.scale(var164, var204, var213);
-               MatrixStack var104 = var1.getMatrixStack135();
-               RotationAxis var165 = RotationAxis.POSITIVE_Y;
-               float var205 = var22;
-               Quaternionf var166 = var165.rotationDegrees(var205);
-               var104.multiply(var166);
-               MatrixStack var106 = var1.getMatrixStack135();
-               double var169 = -var23x;
-               double var216 = -var25x;
-               double var238 = -var27;
-               var106.translate(var169, var216, var238);
-               MatrixStack var108 = var1.getMatrixStack135();
-               AbstractClientPlayerEntity var172 = var5.abstractClientPlayerEnti;
-               Helper17 var207 = var5.helper17;
-               float var219 = var1.method137();
-               int var235 = var254.getRGB();
-               int var241 = var255.getRGB();
-               boolean var245 = this.config7.getValue().isFlag1642();
-               boolean var249 = this.config7.getValue().isFlag1641();
-               boolean var253 = this.config18.getValue();
-               Helper14.method206(var108, var172, var207, var219, var235, var241, 1.5F, var245, var249, var253, false);
-               var1.getMatrixStack135().pop();
+               MatrixStack matrices = var1.getMatrixStack135();
+               float tickDelta = var1.method137();
+               matrices.push();
+               double var23x = MathHelper.lerp(tickDelta, var5.abstractClientPlayerEnti.lastRenderX, var5.abstractClientPlayerEnti.getX());
+               double var25x = MathHelper.lerp(tickDelta, var5.abstractClientPlayerEnti.lastRenderY, var5.abstractClientPlayerEnti.getY()) + var21x;
+               double var27 = MathHelper.lerp(tickDelta, var5.abstractClientPlayerEnti.lastRenderZ, var5.abstractClientPlayerEnti.getZ());
+               matrices.translate(var23x, var25x, var27);
+               matrices.scale(var20, var20, var20);
+               Quaternionf var166 = RotationAxis.POSITIVE_Y.rotationDegrees(var22);
+               matrices.multiply(var166);
+               matrices.translate(-var23x, -var25x, -var27);
+               Helper14.method206(
+                  matrices,
+                  var5.abstractClientPlayerEnti,
+                  var5.helper17,
+                  tickDelta,
+                  var254.getRGB(),
+                  var255.getRGB(),
+                  1.5F,
+                  this.config7.getValue().isFlag1642(),
+                  this.config7.getValue().isFlag1641(),
+                  this.config18.getValue(),
+                  false
+               );
+               matrices.pop();
                return false;
             });
-            // $VF: monitorexit
-         } catch (Throwable var25) {
-            // $VF: monitorexit
-            throw var25;
          }
       }
    }

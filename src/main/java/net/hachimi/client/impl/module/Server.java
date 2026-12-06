@@ -66,10 +66,10 @@ public class Server extends Concurrent {
          }
       }
 
-      if (var1.getPacket417() instanceof ResourcePackSendS2CPacket && this.config1.getValue()) {
+      if (var1.getPacket417() instanceof ResourcePackSendS2CPacket var231 && this.config1.getValue()) {
          var1.cancel();
          SingleplayerManager var38 = Managers.singleplayerManager;
-         UUID var232 = MINECRAFTCLIENT.player.getUuid();
+         UUID var232 = var231.id();
          Status var6 = Status.DECLINED;
          ResourcePackStatusC2SPacket var173 = new ResourcePackStatusC2SPacket(var232, var6);
          var38.setValue612(var173);

@@ -24,6 +24,7 @@ import net.minecraft.util.math.MathHelper;
 import org.apache.commons.lang3.ArrayUtils;
 
 public class MouseClickedHelper8 extends ConfigHelper<Color> {
+   private static final Identifier SYNC_CLICKGUI_TEXTURE = Identifier.of("hachimiclient", "textures/sync_clickgui.png");
    private boolean open;
    private final Animation pickerAnimation;
    private float[] selectedColor;
@@ -572,10 +573,8 @@ public class MouseClickedHelper8 extends ConfigHelper<Color> {
                float var274 = var20;
                float var31 = var150 + var274;
                TextureManager var153 = MINECRAFTCLIENT.getTextureManager();
-               Identifier var277 = Identifier.of("hachimiclient", "textures/sync_clickgui.png");
-               var153.bindTexture(var277);
-               Identifier var280 = Identifier.of("hachimiclient", "textures/sync_clickgui.png");
-               RenderSystem.setShaderTexture(0, var280);
+               var153.bindTexture(SYNC_CLICKGUI_TEXTURE);
+               RenderSystem.setShaderTexture(0, SYNC_CLICKGUI_TEXTURE);
                float var422 = var30;
                float var535 = var31;
                float var873 = var20;

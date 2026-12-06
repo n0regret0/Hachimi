@@ -1,9 +1,9 @@
 package net.hachimi.client.impl.module;
 
 import java.awt.Color;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import net.hachimi.client.api.config.Config;
 import net.hachimi.client.api.config.setting.BooleanConfig;
@@ -44,7 +44,7 @@ public class KillEffects extends Toggle {
 
    public KillEffects() {
       super("KillEffects", "Adds effects to player deaths", COMBATMISCEnum.RENDER);
-      HashMap var22 = new HashMap();
+      ConcurrentHashMap var22 = new ConcurrentHashMap();
       this.map = var22;
       ConcurrentLinkedQueue var23 = new ConcurrentLinkedQueue();
       this.concurrentLinkedQueue = var23;
@@ -300,6 +300,9 @@ public class KillEffects extends Toggle {
                double var64 = Math.sqrt(var58 + var109) / 0.5;
                double var116 = RANDOM.nextGaussian() * 0.05;
                double var32 = var64 + var116;
+               if (Math.abs(var32) < 1.0E-6) {
+                  continue;
+               }
                double var15 = var26;
                double var17 = var32;
                double var138 = var15 / var17;
@@ -323,8 +326,7 @@ public class KillEffects extends Toggle {
          if (MINECRAFTCLIENT.world != null) {
             ParticleManager var32 = MINECRAFTCLIENT.particleManager;
             SimpleParticleType var14 = ParticleTypes.FIREWORK;
-            Explosion var27 = (Explosion)var32.addParticle(var14, var1, var3, var5, var7, var9, var11);
-            if (var27 != null) {
+            if (var32.addParticle(var14, var1, var3, var5, var7, var9, var11) instanceof Explosion var27) {
                var27.setTrail(false);
                var27.setFlicker(false);
                Explosion var38 = var27;

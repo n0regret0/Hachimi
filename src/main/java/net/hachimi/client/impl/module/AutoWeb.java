@@ -502,7 +502,7 @@ public class AutoWeb extends BlockPlacer {
                         }
                      }
 
-                     byte var368 = 0;
+                     int var368 = 0;
 
                      for (BlockPos var380 : SET) {
                         ClientWorld var174 = MINECRAFTCLIENT.world;
@@ -514,7 +514,7 @@ public class AutoWeb extends BlockPlacer {
                         }
                      }
 
-                     byte var158 = var368;
+                     int var158 = var368;
                      int var255 = this.v.getValue();
                      if (var158 >= var255) {
                         return;

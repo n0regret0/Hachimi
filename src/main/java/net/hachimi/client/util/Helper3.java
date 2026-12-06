@@ -27,8 +27,8 @@ import net.minecraft.util.Identifier;
 import org.lwjgl.system.MemoryUtil;
 
 public class Helper3 implements Interface30 {
-   private final char field;
-   private final char field1;
+   private final int field;
+   private final int field1;
    private final Font font;
    private final Identifier identifier;
    private final int intVal;
@@ -39,7 +39,7 @@ public class Helper3 implements Interface30 {
    private final boolean flag4;
    private final boolean flag5;
 
-   public Helper3(char var1, char var2, Font var3, Identifier var4, int var5, boolean var6, boolean var7) {
+   public Helper3(int var1, int var2, Font var3, Identifier var4, int var5, boolean var6, boolean var7) {
       Char2ObjectArrayMap var9 = new Char2ObjectArrayMap();
       this.char2ObjectArrayMap = var9;
       this.field = var1;
@@ -49,6 +49,10 @@ public class Helper3 implements Interface30 {
       this.intVal = var5;
       this.flag4 = var6;
       this.flag5 = var7;
+   }
+
+   public Helper3(char var1, char var2, Font var3, Identifier var4, int var5, boolean var6, boolean var7) {
+      this((int)var1, (int)var2, var3, var4, var5, var6, var7);
    }
 
    public Data4 method72(char var1) {
@@ -68,29 +72,16 @@ public class Helper3 implements Interface30 {
    }
 
    public boolean method74(char var1) {
-      char var6 = this.field;
-      boolean var5;
-      if (var1 >= var6) {
-         char var8 = this.field1;
-         if (var1 < var8) {
-            var5 = true;
-         } else {
-            var5 = false;
-         }
-      } else {
-         var5 = false;
-      }
-
-      return var5;
+      return var1 >= this.field && var1 < this.field1;
    }
 
    public void execute52() {
       if (!this.flag) {
          ArrayList<Data4> var26 = new ArrayList<>();
          ArrayList<Data4> var9 = var26;
-         char var28 = this.field1;
-         char var113 = this.field;
-         int var10 = var28 - var113 - 1;
+         int var28 = this.field1;
+         int var113 = this.field;
+         int var10 = Math.max(0, var28 - var113 - 1);
          int var11 = (int)(Math.ceil(Math.sqrt(var10)) * 1.5);
          int var12 = 0;
          int var13 = 0;
@@ -181,6 +172,7 @@ public class Helper3 implements Interface30 {
                   Object var74 = var73.put(var132, var165);
                }
 
+               var21.dispose();
                Identifier var134 = this.identifier;
                BufferedImage var166 = var20;
                this.method78(var134, var166);
@@ -188,7 +180,7 @@ public class Helper3 implements Interface30 {
                return;
             }
 
-            char var78 = this.field;
+            int var78 = this.field;
             int var136 = var12;
             char var203 = (char)(var78 + var136);
             Font var82 = this.font;
@@ -438,29 +430,25 @@ public class Helper3 implements Interface30 {
          }
       }
 
-      NativeImageBackedTexture var117;
       try {
          NativeImage var105 = var10;
-         NativeImageBackedTexture var50 = new NativeImageBackedTexture(var105);
-         var117 = var50;
-         var117.upload();
-         var117.setFilter(true, true);
          if (RenderSystem.isOnRenderThread()) {
-            TextureManager var55 = MINECRAFTCLIENT.getTextureManager();
-            NativeImageBackedTexture var107 = var117;
-            var55.registerTexture(var1, var107);
+            NativeImageBackedTexture var117 = new NativeImageBackedTexture(var105);
+            var117.upload();
+            var117.setFilter(true, true);
+            MINECRAFTCLIENT.getTextureManager().registerTexture(var1, var117);
             return;
          }
-      } catch (Throwable var119) {
-         var119.printStackTrace();
-         return;
-      }
 
-      try {
-         NativeImageBackedTexture var88 = var117;
-         RenderSystem.recordRenderCall(() -> MINECRAFTCLIENT.getTextureManager().registerTexture(var1, var88));
-      } catch (Throwable var118) {
-         var118.printStackTrace();
+         RenderSystem.recordRenderCall(() -> {
+            NativeImageBackedTexture var88 = new NativeImageBackedTexture(var105);
+            var88.upload();
+            var88.setFilter(true, true);
+            MINECRAFTCLIENT.getTextureManager().registerTexture(var1, var88);
+         });
+      } catch (Throwable var119) {
+         var10.close();
+         var119.printStackTrace();
       }
    }
 }
